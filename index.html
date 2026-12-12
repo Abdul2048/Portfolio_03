@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Abdul Rehman — Portfolio 2003</title>
-  <meta name="description" content="Portfolio of Abdul Rehman, final-year CSE student and ML engineer. Transformers, RAG systems, and production inference APIs." />
+  <meta name="description" content="Portfolio of Abdul Rehman, ML engineer. Transformers, RAG systems, custom ONNX Runtime operators, and production inference APIs." />
   <meta name="theme-color" content="#245EDC" />
   <meta property="og:title" content="Abdul Rehman — Portfolio 2003" />
   <meta property="og:description" content="From-scratch transformers, offline RAG, and production ML APIs." />
@@ -699,7 +699,7 @@
       box-shadow: 3px 5px 10px #0004; cursor: pointer; color: #333;
     }
     .print img, .print .ph {
-      width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain;
+      width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
       background: #111; display: block;
     }
     .print figcaption { font-size: 12px; margin-top: 6px; text-align: center; }
@@ -887,7 +887,7 @@
         <div class="wall"></div>
         <button class="cork hotspot" data-go="#/portfolio/about" aria-label="Corkboard, opens About">
           <span class="note n1">About me</span>
-          <span class="note n2">SRM IST</span>
+          <span class="note n2">ML systems</span>
           <span class="note n3">ML intern</span>
         </button>
         <div class="poster">PORTFOLIO<br/>2003<br/><span style="font-size:10px">Abdul Rehman</span></div>
@@ -952,8 +952,7 @@
       name: "Abdul Rehman",
       title: "ML Engineer & CS Undergraduate",
       tagline: "From-scratch transformers, offline RAG, and production ML APIs.",
-      email: "itsar2k3@gmail.com",
-      phone: "+91-817-589-4114",
+      email: "abdul.rehman.softwork@gmail.com",
       siteTitle: "Abdul Rehman — Portfolio 2003",
       photo: "images/PORTFOLIO IMAGE/portfolio image.jpeg"
     },
@@ -966,7 +965,12 @@
     },
     portfolio: {
       about: {
-        summary: "I'm Abdul Rehman, a final-year Computer Science and Engineering undergraduate at SRM Institute of Science & Technology. I work across machine learning and web development — training transformer models, building RAG systems, and shipping the APIs that serve them. I recently interned as an ML Engineer at ExamOnline in New Delhi, where I designed production inference APIs and grading models used across two exam categories.",
+        summary: "I'm Abdul Rehman, an ML engineer. I build the model and the system that has to run it: training, retrieval and agent pipelines, and the APIs that serve them.",
+        paragraphs: [
+          "I'm Abdul Rehman, an ML engineer. I build the model and the system that has to run it: training, retrieval and agent pipelines, and the APIs that serve them.",
+          "At ExamOnline I deployed FastAPI inference on Docker and AWS, and fine-tuned BERT grading models used across two exam categories. The same kind of work shows up in my own projects: custom ONNX Runtime operators, offline retrieval, and transformers written from scratch.",
+          "I like the stretch from a working notebook to a system that can be served, measured, and changed."
+        ],
         languages: "English, Hindi",
         interests: [ "Competitive programming","Web development", "Cricket","Swimming", "Debate", "Painting", "Counter-Strike"],
         clubs: ["Data Science Club", "IEEE Club"]
@@ -984,13 +988,33 @@
           dates: "Jun 2026 – Aug 2026",
           location: "New Delhi",
           bullets: [
-            "Designed and deployed scalable REST APIs for production ML inference with Docker and AWS, focused on fault-tolerant, low-latency, cost-effective serving.",
-            "Built and fine-tuned transformer NLP models for automated short-answer grading, and an adaptive question-difficulty model that improved grading agreement, cut manual review, and enabled personalized question selection.",
-            "Built pipelines to clean, preprocess, and version large-scale student data, and partnered with senior engineers and PMs on metrics and A/B tests that drove model improvements and adoption across two exam categories."
+            "Deployed FastAPI inference APIs with Docker and AWS, serving 15K+ requests a day at p95 latency under 250 ms and 99.5% uptime, and cutting infrastructure cost by about 20%.",
+            "Fine-tuned BERT models for short-answer grading on 40K+ responses, reaching 0.82 QWK with human graders and reducing manual review by about 35%.",
+            "Built an XGBoost question-difficulty model at 78% accuracy for adaptive question selection.",
+            "Built pipelines to clean and version 500K+ student records, cutting data-prep time by about 40%, and ran A/B tests with product managers that led to adoption across two exam categories."
           ]
         }
       ],
       projects: [
+        {
+          slug: "kernelorigins",
+          title: "KernelOrigins",
+          summary: "Custom ONNX Runtime operators and passes",
+          description: "A C++/Python framework for plugging custom CPU operators into ONNX Runtime through a shared library and domain-based graph rewrites. Custom ops use the ONNX Runtime lite API and register under the private domain com.kernelorigins. Modular Python passes retarget selected nodes without changing op names. Validated end-to-end on a static bert-tiny model against the stock ORT CPU path.",
+          brief: {
+            what: "Custom CPU kernels for ONNX Runtime, loaded from a shared library. Python passes point selected graph nodes at the private domain com.kernelorigins and leave the op names unchanged.",
+            why: "Replacing a kernel usually means forking the runtime or renaming nodes. A domain rewrite keeps the graph readable and lets Add and MatMul run as your own CPU ops.",
+            how: "Each kernel is one C++ file on the ONNX Runtime lite API, registered from the DLL. CMake builds it against ONNX Runtime 1.25. Short Python passes set node.domain. The example downloads a static bert-tiny model (batch 1, sequence 128), rewrites it, and runs it beside stock ORT. NumPy tests build a one-node graph and compare Add and MatMul.",
+            result: "On bert-tiny, the max absolute difference versus the stock ORT CPU path is about 1e-6. The unit tests match NumPy for the custom Add and MatMul kernels."
+          },
+          role: "Builder",
+          tech: ["C++17", "CMake", "ONNX Runtime", "Python", "ONNX", "NumPy"],
+          outcomes: ["~1e-6 max abs error vs stock ORT on bert-tiny", "Custom ops registered under com.kernelorigins", "NumPy tests for Add and MatMul"],
+          github: "https://github.com/Abdul2048/KernelOrigins",
+          demo: null,
+          category: "ML",
+          image: "images/PORTFOLIO%20IMAGE/kernelorigins-front-page.jpg"
+        },
         {
           slug: "askfileai",
           title: "AskFileAI",
@@ -1067,6 +1091,12 @@
           { name: "GenAI / LLM", items: [
             { name: "Prompt Engineering", tier: "Advanced" }, { name: "RAG", tier: "Advanced" },
             { name: "Fine-tuning (LoRA/QLoRA)", tier: "Proficient" }, { name: "Agentic AI", tier: "Proficient" },
+            { name: "Multi-Agent Systems", tier: "Proficient" }, { name: "Tool Calling", tier: "Proficient" },
+            { name: "MCP", tier: "Proficient" }, { name: "Structured Outputs", tier: "Proficient" },
+            { name: "Guardrails", tier: "Proficient" },
+            { name: "LLM Evals (LLM-as-a-Judge, RAGAS)", tier: "Proficient" },
+            { name: "LLM Gateway (LiteLLM, Fallbacks, Rate Limiting)", tier: "Proficient" },
+            { name: "LLM Observability (Tracing, LangSmith)", tier: "Proficient" },
             { name: "OpenAI API", tier: "Proficient" }, { name: "Anthropic API", tier: "Familiar" }
           ]},
           { name: "Databases", items: [
@@ -1245,15 +1275,44 @@
     },
     photography: {
       note: "",
-      categories: ["Anime"],
+      categories: ["Places", "Travel", "Anime", "Desk"],
       photos: [
-        { src: "images/PHOTOGRAPHY/Screenshot%202026-09-26%20230234.png", alt: "Anime close-up lit in blue and red, with a blade between two faces", caption: "Blue and red close-up", category: "Anime", date: "", location: "", exif: {} },
-        { src: "images/PHOTOGRAPHY/Screenshot%202026-09-26%20230515.png", alt: "Anime portrait of a bald figure against a dark blue background", caption: "Blue portrait", category: "Anime", date: "", location: "", exif: {} },
-        { src: "images/PHOTOGRAPHY/Screenshot%202026-10-07%20235543.png", alt: "Anime still of a figure with hands crossed, captioned I call it the Angel Hug", caption: "Angel Hug", category: "Anime", date: "", location: "", exif: {} }
+        { src: "images/PHOTOGRAPHY/IMG-20260302-WA0113.jpg", alt: "Person in a red cap walking toward bare trees on a dry hillside", caption: "Red cap on the path", category: "Places", date: "2026-03-02", location: "", exif: {} },
+        { src: "images/PHOTOGRAPHY/IMG-20260701-WA0008.jpg", alt: "Storm clouds over a beach, with rocks in the foreground and a lit shoreline in the distance", caption: "Storm beach", category: "Places", date: "2026-07-01", location: "", exif: {} },
+        { src: "images/PHOTOGRAPHY/IMG_20240411_173438020.jpg", alt: "Stone palace with towers and ivy, seen across a courtyard in late light", caption: "Palace courtyard", category: "Places", date: "2024-04-11", location: "", exif: {} },
+        { src: "images/PHOTOGRAPHY/IMG_20240411_184228476.jpg", alt: "Shopping street at dusk under strings of green lights", caption: "Green lights over the street", category: "Places", date: "2024-04-11", location: "", exif: {} },
+        { src: "images/PHOTOGRAPHY/IMG_20240804_224958207.jpg", alt: "Monitor in a dark room showing a game title card, Nueva York, Earth 928", caption: "Nueva York on screen", category: "Desk", date: "2024-08-04", location: "", exif: {} },
+        { src: "images/PHOTOGRAPHY/IMG_20250114_155040990~2.jpg", alt: "Aerial view of a coastline, port, and cooling towers seen through clouds", caption: "Coast from the window", category: "Travel", date: "2025-01-14", location: "", exif: {} },
+        { src: "images/PHOTOGRAPHY/IMG_20250114_155802350.jpg", alt: "Airplane wing with an orange winglet above a cloud layer", caption: "Wing over the clouds", category: "Travel", date: "2025-01-14", location: "", exif: {} },
+        { src: "images/PHOTOGRAPHY/IMG_20250618_163935772.jpg", alt: "White ceiling with black painted arches and a circular medallion", caption: "Painted arches", category: "Places", date: "2025-06-18", location: "", exif: {} },
+        { src: "images/PHOTOGRAPHY/IMG_20250618_181039285.jpg", alt: "Looking up through a dense tangle of bare tree branches", caption: "Bare branches", category: "Places", date: "2025-06-18", location: "", exif: {} },
+        { src: "images/PHOTOGRAPHY/IMG_20250718_070204051.jpg", alt: "Airplane wing against a bright sun, with gold light on the clouds below", caption: "Wing in the sun", category: "Travel", date: "2025-07-18", location: "", exif: {} },
+        { src: "images/PHOTOGRAPHY/IMG_20260110_231925184.jpg", alt: "Airplane cabin aisle lit by blue ceiling lights", caption: "Blue cabin", category: "Travel", date: "2026-01-10", location: "", exif: {} },
+        { src: "images/PHOTOGRAPHY/IMG_20260111_062419053.jpg", alt: "A field of clouds under a sky fading from blue to orange", caption: "Clouds at sunrise", category: "Travel", date: "2026-01-11", location: "", exif: {} },
+        { src: "images/PHOTOGRAPHY/IMG_20260112_163013095.jpg", alt: "Apartment balconies seen through dark tree branches", caption: "Branches and balconies", category: "Places", date: "2026-01-12", location: "", exif: {} },
+        { src: "images/PHOTOGRAPHY/IMG_20260129_210519043.jpg", alt: "A columned porch lit at night, with a coffered ceiling and spotlights", caption: "Night porch", category: "Places", date: "2026-01-29", location: "", exif: {} },
+        { src: "images/PHOTOGRAPHY/IMG_20260307_022303468.jpg", alt: "Desk at night with a monitor, a laptop, and a keyboard in front", caption: "Late desk", category: "Desk", date: "2026-03-07", location: "", exif: {} },
+        { src: "images/PHOTOGRAPHY/IMG_20260606_164342145.jpg", alt: "A sports field in hard sunlight, with apartment blocks around it", caption: "Sun over the field", category: "Places", date: "2026-06-06", location: "", exif: {} },
+        { src: "images/PHOTOGRAPHY/IMG_20260620_053612133.jpg", alt: "Gentle surf and footprints on a pale beach under a soft sky", caption: "Footprints and surf", category: "Places", date: "2026-06-20", location: "", exif: {} },
+        { src: "images/PHOTOGRAPHY/PXL_20230729_083918168.jpg", alt: "Ornate hall with marble columns, carved ceilings, and crystal chandeliers", caption: "Hall of chandeliers", category: "Places", date: "2023-07-29", location: "", exif: {} },
+        { src: "images/PHOTOGRAPHY/PXL_20230729_084116711.jpg", alt: "Patterned ceiling with hanging crystal chandeliers along a corridor", caption: "Ceiling and chandeliers", category: "Places", date: "2023-07-29", location: "", exif: {} },
+        { src: "images/PHOTOGRAPHY/Screenshot%202026-09-26%20230234.png", alt: "Anime close-up lit in blue and red, with a blade between two faces", caption: "Blue and red close-up", category: "Anime", date: "2026-09-26", location: "", exif: {} },
+        { src: "images/PHOTOGRAPHY/Screenshot%202026-09-26%20230515.png", alt: "Anime portrait of a bald figure against a dark blue background", caption: "Blue portrait", category: "Anime", date: "2026-09-26", location: "", exif: {} },
+        { src: "images/PHOTOGRAPHY/Screenshot%202026-10-07%20235543.png", alt: "Anime still of a figure with hands crossed, captioned I call it the Angel Hug", caption: "Angel Hug", category: "Anime", date: "2026-10-07", location: "", exif: {} }
       ]
     },
     settings: { soundDefault: false, defaultTab: "portfolio", defaultMode: "y2k" }
   };
+
+  (function shufflePhotos() {
+    const list = SITE_DATA.photography.photos;
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = list[i];
+      list[i] = list[j];
+      list[j] = tmp;
+    }
+  })();
 
   /* ========== CONFIG ========== */
   const CONFIG = {
@@ -1512,7 +1571,7 @@
                 <h1 class="y2k-title">${esc(d.meta.name)}</h1>
                 <p><strong>${esc(d.meta.title)}</strong></p>
                 <p class="tagline">${esc(d.meta.tagline)}</p>
-                <p class="muted">${esc(d.meta.email)} · ${esc(d.meta.phone)} · ${esc(d.meta.location)}</p>
+                <p class="muted">${esc(d.meta.email)}</p>
                 <div class="row">
                   <button class="aqua" data-go="#/portfolio/projects">View Projects</button>
                   <a class="aqua alt" href="${esc(p.resume.url)}" download>Download Resume</a>
@@ -1523,7 +1582,7 @@
           </section>
           <section id="sec-about" class="panel">
             <h2 class="section-h">About me</h2>
-            <p>${esc(p.about.summary)}</p>
+            ${(p.about.paragraphs || [p.about.summary]).map(t => `<p>${esc(t)}</p>`).join("")}
             <p><strong>Languages:</strong> ${esc(p.about.languages)}</p>
             <p><strong>Interests:</strong> ${(p.about.interests || []).map(esc).join(" · ")}</p>
           </section>
@@ -1544,7 +1603,7 @@
           </section>
           <section id="sec-projects" class="panel">
             <h2 class="section-h">Projects</h2>
-            <div class="filters">${techs.slice(0, 18).map(t => `<button class="chip ${state.projectFilter===t?"on":""}" data-filter="${esc(t)}" type="button">${esc(t)}</button>`).join("")}</div>
+            <div class="filters">${techs.map(t => `<button class="chip ${state.projectFilter===t?"on":""}" data-filter="${esc(t)}" type="button">${esc(t)}</button>`).join("")}</div>
             <div class="grid">${filtered.map((pr,i) => `
               <div class="flip" data-slug="${esc(pr.slug)}">
                 <div class="flip-inner">
@@ -1634,7 +1693,6 @@
               <a class="aqua" href="${esc(d.links.github)}" target="_blank" rel="noopener">GitHub</a>
               <a class="aqua" href="${esc(d.links.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>
               <a class="aqua" href="${esc(d.links.instagram)}" target="_blank" rel="noopener">Instagram</a>
-              <a class="aqua" href="tel:${esc(d.meta.phone)}">Call</a>
             </div>
             <div class="bell">
               <h3>Normal distribution</h3>
@@ -1967,8 +2025,8 @@
       <p><a href="#/portfolio">Back to styled site</a></p>
       <h1>${esc(d.meta.name)}</h1>
       <p>${esc(d.meta.title)}. ${esc(d.meta.tagline)}</p>
-      <p>${esc(d.meta.email)} · ${esc(d.meta.phone)} · <a href="${esc(d.links.github)}">GitHub</a> · <a href="${esc(d.links.linkedin)}">LinkedIn</a></p>
-      <h2>About</h2><p>${esc(p.about.summary)}</p>
+      <p>${esc(d.meta.email)} · <a href="${esc(d.links.github)}">GitHub</a> · <a href="${esc(d.links.linkedin)}">LinkedIn</a></p>
+      <h2>About</h2>${(p.about.paragraphs || [p.about.summary]).map(t => `<p>${esc(t)}</p>`).join("")}
       <h2>Education</h2><ul>${p.education.map(e => `<li>${esc(e.degree)}, ${esc(e.institute)}, ${esc(e.years)}, ${esc(e.grade)}</li>`).join("")}</ul>
       <h2>Experience</h2>${p.experience.map(e => `<h3>${esc(e.title)}, ${esc(e.company)}</h3><p>${esc(e.dates)}, ${esc(e.location)}</p><ul>${e.bullets.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`).join("")}
       <h2>Projects</h2>${p.projects.map(pr => `<h3>${esc(pr.title)}</h3>${pr.brief ? `<p><strong>What:</strong> ${esc(pr.brief.what)}</p><p><strong>Why:</strong> ${esc(pr.brief.why)}</p><p><strong>How:</strong> ${esc(pr.brief.how)}</p><p><strong>Result:</strong> ${esc(pr.brief.result)}</p>` : `<p>${esc(pr.description)}</p>`}<p>Tech: ${pr.tech.map(esc).join(", ")}</p>`).join("")}
